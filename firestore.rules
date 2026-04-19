@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /teams/{teamId} {
+      allow read: if true;
+      // MVP dev rule: open writes. Restrict this in production.
+      allow write: if true;
+    }
+  }
+}
